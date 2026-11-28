@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08111f">
+    <title>GuideAid — Voice accessibility assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+    <main class="container">
+        <header class="hero"><p class="eyebrow">ACCESSIBILITY COMPANION</p><h1 class="title">GuideAid</h1><p class="subtitle">Speak naturally. Get directions, transport help, or sign-supported text.</p></header>
+        <section class="controls" aria-label="Voice controls">
+            <button id="tapBtn" class="tap-button" type="button" aria-label="Start voice input"><span class="mic-icon" aria-hidden="true">●</span><span id="tapLabel">Tap to speak</span></button>
+            <button id="stopBtn" class="text-button hidden" type="button">Stop listening</button>
+            <p id="status" class="status" role="status" aria-live="polite">Ready when you are.</p>
+            <div id="wave" class="wave hidden" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        </section>
+        <section id="options" class="options hidden" aria-labelledby="modeTitle"><h2 id="modeTitle">What do you need?</h2><div class="option-grid"><button class="option-btn" data-mode="route" type="button"><span>🧭</span> Location route</button><button class="option-btn" data-mode="transport" type="button"><span>🚌</span> Nearby transport</button></div></section>
+        <section id="convertBox" class="panel hidden" aria-labelledby="signTitle"><div class="panel-heading"><div><p class="eyebrow">CONVERT</p><h2 id="signTitle">Sign-supported output</h2></div><button id="clearSigns" class="icon-button" type="button" aria-label="Clear sign output">×</button></div><div id="signOutput" class="sign-output"><p class="empty-state">Say a phrase such as “hello” or “thank you”.</p></div></section>
+        <section id="mapPanel" class="panel hidden" aria-labelledby="mapTitle"><div class="panel-heading"><div><p class="eyebrow">NAVIGATION</p><h2 id="mapTitle">Your route</h2></div><button id="closeMap" class="icon-button" type="button" aria-label="Close map">×</button></div><div id="map" class="map" aria-label="Interactive route map"></div><p id="mapStatus" class="map-status"></p></section>
+        <p class="hint">Try: “navigation”, “find a bus”, or “convert hello to signs”.</p>
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="script.js"></script>
+</body>
+</html>
